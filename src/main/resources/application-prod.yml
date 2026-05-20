@@ -1,0 +1,20 @@
+server:
+  port: 8080 # 生产环境端口 (后续可通过 Nginx 的 80/443 端口代理到这里)
+
+spring:
+  # 线上真实数据库连接配置 (注意保密)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://数据库的内网或外网IP:3306/qinglan?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password:          # 线上复杂密码
+
+  # 线上真实 Redis 配置
+  data:
+    redis:
+      host: Redis的内网或外网IP
+      port: 6379
+      password:
+      database: 0
+
+# 生产环境不需要开启 MyBatis 的 SQL 打印，节省性能

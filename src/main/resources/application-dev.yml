@@ -1,0 +1,23 @@
+server:
+  port: 8080 # 本地调试端口
+
+spring:
+  # 本地数据库连接配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/qinglan?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+
+  # 本地 Redis 配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
+      database: 0
+
+mybatis-plus:
+  configuration:
+    # 开发环境特有：开启控制台打印 SQL 语句，方便开发时排错
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
