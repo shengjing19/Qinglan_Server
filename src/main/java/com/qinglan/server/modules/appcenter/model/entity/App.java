@@ -19,4 +19,5 @@ public class App {
     private String appUrl;
     private String appFile;
     private String appMd5;
+    private String supportVersion; // 旗下软件所支持系统版本，自动映射 support_version
 }

@@ -11,4 +11,5 @@ public class OtherFileSaveDTO {
     private String otherUrl;      // 下载直链
     private String otherFile;     // 文件全名含后缀
     private String otherMd5;      // 文件MD5
+    private String otherRemark;   // 文件备注，用于说明该文件用途
 }

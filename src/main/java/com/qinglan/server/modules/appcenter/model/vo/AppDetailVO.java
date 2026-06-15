@@ -14,4 +14,5 @@ public class AppDetailVO {
     private String appUrl;
     private String appFile;
     private String appMd5;
+    private String supportVersion;
 }

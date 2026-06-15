@@ -34,7 +34,7 @@ public class AdminAppController {
     @CacheEvict(value = "qinglan:cache", allEntries = true)
     public Result<String> saveOrUpdate(@RequestBody AppSaveDTO dto) {
         App app = new App();
-        // 使用 Spring 提供的高级工具类，将 DTO 中的同名字段直接拷贝到 Entity 中，省去几十行 set
+        // 使用 Spring 提供的工具类，将 DTO 中的同名字段直接拷贝到 Entity 中
         BeanUtils.copyProperties(dto, app);
 
         boolean success = appService.saveOrUpdate(app);

@@ -11,4 +11,5 @@ public class OtherFileVO {
     private String otherUrl;
     private String otherFile;
     private String otherMd5;
+    private String otherRemark;
 }

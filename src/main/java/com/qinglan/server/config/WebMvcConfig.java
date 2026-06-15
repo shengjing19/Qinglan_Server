@@ -75,6 +75,6 @@ public class WebMvcConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/uploads/**")
-                .addResourceLocations("file:S:/QingLan_Server/uploads/");
+                .addResourceLocations("file:/QingLan_Server/uploads/");
     }
 }

@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.echo</groupId>
 	<artifactId>Qinglan_Server</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0-Release</version>
 	<name>Qinglan_Server</name>
 	<description>Qinglan_Server</description>
 	<url/>

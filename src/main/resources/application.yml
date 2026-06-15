@@ -1,7 +1,7 @@
 # 激活具体的环境 (开发时写 dev，打包上服务器前也可以改为 prod)
 spring:
   profiles:
-    active: dev
+    active: prod
   servlet:                    # 文件上传限制配置
     multipart:
       max-file-size: 500MB    # 单个文件最大限制
@@ -10,7 +10,7 @@ spring:
 # 自定义配置：文件上传保存的根目录
 qinglan:
   # 放在与 jar 包同级的 uploads 文件夹下，方便管理和迁移
-  upload-dir: S:/QingLan_Server/uploads/ # ./uploads/
+  upload-dir: /QingLan_Server/uploads/ # ./uploads/
 
 # ================= 以下为所有环境通用的公共配置 =================
 # MyBatis-Plus 公共配置

@@ -16,4 +16,5 @@ public class OtherFile {
     private String otherUrl;
     private String otherFile;
     private String otherMd5;
+    private String otherRemark; // 文件备注，自动映射 other_remark
 }

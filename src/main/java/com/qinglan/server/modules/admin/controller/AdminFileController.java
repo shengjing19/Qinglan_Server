@@ -35,6 +35,7 @@ public class AdminFileController {
     @PostMapping("/upload")
     public Result<FileUploadVO> uploadFile(MultipartFile file,
                                            @RequestParam(required = false, defaultValue = "") String folder,
+                                           @RequestParam(required = false, defaultValue = "false") boolean keepOriginalName,
                                            HttpServletRequest request) {
         if (file.isEmpty()) {
             return Result.fail(400, "文件不能为空");
@@ -42,7 +43,10 @@ public class AdminFileController {
 
         try {
             // 获取原文件名及后缀 (例如: qinglan_update.zip)
-            String originalFilename = file.getOriginalFilename();
+            String originalFilename = FileUtil.getName(file.getOriginalFilename());
+            if (originalFilename == null || originalFilename.isBlank()) {
+                return Result.fail(400, "文件名不能为空");
+            }
 
             // 获取后缀名并安全处理 null 值
             String rawExtName = FileUtil.extName(originalFilename);
@@ -54,8 +58,9 @@ public class AdminFileController {
                 return Result.fail(403, "安全拦截：不允许上传此类扩展名的文件！");
             }
 
-            // 生成防重名的 UUID 文件名 (例如: 8a9b...c21f.zip)
-            String uuidName = IdUtil.fastSimpleUUID() + "." + extName;
+            // 默认生成防重名的 UUID 文件名,系统更新包可传 keepOriginalName=true 保留原文件名
+            String safeOriginalFilename = originalFilename.replace("..", "").replace("\\", "").replace("/", "");
+            String saveFileName = keepOriginalName ? safeOriginalFilename : IdUtil.fastSimpleUUID() + "." + extName;
 
             // 处理分类目录 (防止路径穿越攻击,黑客传 folder=../../../)
             // 将非法路径符替换掉，防止黑客把文件传到不可控的地方
@@ -68,7 +73,7 @@ public class AdminFileController {
             }
 
             // 将文件保存到硬盘
-            File targetFile = new File(directory, uuidName);
+            File targetFile = new File(directory, saveFileName);
             file.transferTo(targetFile);
 
             // 自动计算文件大小 (转为 MB 或 KB)
@@ -88,7 +93,7 @@ public class AdminFileController {
                 }
                 downloadUrl += safeFolder;
             }
-            downloadUrl += uuidName;
+            downloadUrl += saveFileName;
 
             // 组装返回给前端的数据
             FileUploadVO vo = new FileUploadVO();

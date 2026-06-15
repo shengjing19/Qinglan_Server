@@ -5,10 +5,10 @@ import com.qinglan.server.modules.appcenter.model.entity.App;
 import com.qinglan.server.modules.appcenter.model.vo.AppDetailVO;
 import com.qinglan.server.modules.appcenter.service.AppService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.cache.annotation.Cacheable;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -40,6 +40,7 @@ public class AppController {
             vo.setAppUrl(app.getAppUrl());
             vo.setAppFile(app.getAppFile());
             vo.setAppMd5(app.getAppMd5());
+            vo.setSupportVersion(app.getSupportVersion());
             return vo;
         }).collect(Collectors.toList());
 

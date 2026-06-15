@@ -47,6 +47,7 @@ public class OtherFileController {
             vo.setOtherUrl(file.getOtherUrl());
             vo.setOtherFile(file.getOtherFile());
             vo.setOtherMd5(file.getOtherMd5());
+            vo.setOtherRemark(file.getOtherRemark());
             return vo;
         }).collect(Collectors.toList());
 

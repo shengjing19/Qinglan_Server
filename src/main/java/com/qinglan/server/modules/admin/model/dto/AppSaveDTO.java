@@ -14,4 +14,5 @@ public class AppSaveDTO {
     private String appUrl;
     private String appFile;
     private String appMd5;
+    private String supportVersion; // 软件支持版本，例如 Windows10及以上
 }
