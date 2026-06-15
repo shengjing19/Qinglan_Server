@@ -1,6 +1,6 @@
 # QingLan Server (轻蓝服务端)
 
-一个基于 Spring Boot 3 的后端 REST API 服务，为"轻蓝云"客户端提供应用分发、文件下载、轮播推广和版本更新检查等功能，同时为管理员提供后台管理接口。
+一个基于 Spring Boot 3 的后端 REST API 服务，为"轻蓝"客户端提供应用分发、文件下载、轮播推广和版本更新检查等功能，同时为管理员提供后台管理接口。
 
 ---
 
@@ -108,7 +108,7 @@ qinglan:
 mvn clean package -DskipTests
 
 # 运行（开发环境，端口 8080）
-java -jar target/QingLan_Server-0.0.1-SNAPSHOT.jar
+java -jar target/QingLan_Server-1.0.0-Release.jar
 ```
 
 ### 环境切换
